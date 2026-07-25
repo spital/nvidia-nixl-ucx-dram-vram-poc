@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  non-gpu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install static tooling
+        run: >-
+          sudo apt-get update &&
+          sudo apt-get install -y clang-format cmake shellcheck
+      - name: Run non-GPU checks
+        run: ./scripts/lint.sh

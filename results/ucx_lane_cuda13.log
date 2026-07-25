@@ -1,0 +1,1 @@
+[1784989022.916468] [dbd81052e544:43285:0]      ucp_worker.c:1984 UCX  INFO    ucp_context_0 self cfg#1 rma(self/memory)  amo(self/memory)  device(cuda_ipc/cuda)  am(self/memory cma/memory cuda_copy/cuda cuda_ipc/cuda)

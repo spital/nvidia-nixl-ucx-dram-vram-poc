@@ -1,0 +1,134 @@
+{
+  "benchmark": {
+    "backend": "UCX",
+    "backend_handle_verified": true,
+    "bytes": 504365056,
+    "chunks": 1,
+    "cuda_GBps": 28.20982,
+    "cuda_median_seconds": 0.017879,
+    "cuda_samples_seconds": [
+      0.017882,
+      0.01788,
+      0.017887,
+      0.017879,
+      0.017885,
+      0.017886,
+      0.017873,
+      0.017885,
+      0.017873,
+      0.01788,
+      0.017878,
+      0.017876,
+      0.017875,
+      0.017876,
+      0.017874
+    ],
+    "iterations": 15,
+    "mode": "bench",
+    "nixl_GBps": 28.406534,
+    "nixl_fraction_of_cuda": 1.006973,
+    "nixl_median_seconds": 0.017755,
+    "nixl_samples_seconds": [
+      0.017755,
+      0.017755,
+      0.017764,
+      0.017755,
+      0.017756,
+      0.017755,
+      0.017757,
+      0.017755,
+      0.017755,
+      0.017755,
+      0.017757,
+      0.017755,
+      0.017755,
+      0.017756,
+      0.017755
+    ],
+    "progress_thread": false,
+    "threads": 0,
+    "ucx_error_mode": "none",
+    "verification": "passed",
+    "workers": 1
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 9 5900X 12-Core Processor",
+    "gpu_query": "NVIDIA GeForce RTX 5090, 32607, 610.43.03, 4, 16",
+    "kernel": "7.1.4-202.fc44.x86_64",
+    "platform": "Linux-7.1.4-202.fc44.x86_64-x86_64-with-glibc2.39"
+  },
+  "provenance": {
+    "benchmark_argv": [
+      "./build/nixl_ucx_stream",
+      "--mode",
+      "bench",
+      "--bytes",
+      "481MiB",
+      "--iterations",
+      "15",
+      "--warmup",
+      "3"
+    ],
+    "benchmark_shell": "./build/nixl_ucx_stream --mode bench --bytes 481MiB --iterations 15 --warmup 3",
+    "capture_command": "./scripts/capture_validation.sh --full --output results/native_cuda13.json --trace-output results/ucx_lane_cuda13.log",
+    "captured_at_utc": "2026-07-25T14:17:03.040271+00:00",
+    "git_commit": "f2c1619978bff0ddaaa75d7206b210eb45792428",
+    "git_worktree_dirty_before_capture": false,
+    "stream_argv": [
+      "./build/nixl_ucx_stream",
+      "--mode",
+      "stream",
+      "--bytes",
+      "481329152",
+      "--layers",
+      "80",
+      "--host-slots",
+      "40",
+      "--compute-us",
+      "5000"
+    ]
+  },
+  "runtime_environment": {
+    "CUDA_VISIBLE_DEVICES": "<unset>",
+    "UCX_NET_DEVICES": "<unset>",
+    "UCX_TLS": "<unset>"
+  },
+  "schema_version": 1,
+  "software": {
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cuda": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "native_cuda_runtime_linkage": [
+      "libcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x00007f492ae00000)"
+    ],
+    "nixl_commit": "b20f4d0adb95f53c4a1272915ef8d86cec304584",
+    "ucx": "# Library version: 1.21.0",
+    "ucx_commit": "b6a9d47fccce849c28111f05a7fa8f1c930ff17d"
+  },
+  "stream": {
+    "backend": "UCX",
+    "backend_handle_verified": true,
+    "bytes_per_layer": 481329152,
+    "compute_only_seconds": 0.380815,
+    "compute_sink": 8522743784741323363,
+    "compute_us_per_layer": 5000,
+    "device_slots": 2,
+    "host_slots": 40,
+    "layers": 80,
+    "mode": "stream",
+    "overlap_speedup": 1.275692,
+    "pipeline_payload_GBps": 28.227886,
+    "pipeline_seconds": 1.364124,
+    "sequential_estimate_seconds": 1.740202,
+    "summed_transfer_seconds": 1.359387,
+    "total_payload_GB": 38.506332,
+    "ucx_error_mode": "none",
+    "verification": "passed"
+  },
+  "ucx_lane_evidence": {
+    "captured_lines": [
+      "[1784989022.916468] [dbd81052e544:43285:0]      ucp_worker.c:1984 UCX  INFO    ucp_context_0 self cfg#1 rma(self/memory)  amo(self/memory)  device(cuda_ipc/cuda)  am(self/memory cma/memory cuda_copy/cuda cuda_ipc/cuda)"
+    ],
+    "interpretation": "UCX reported rma(self/memory) for this same-process endpoint.",
+    "log_level": "info"
+  }
+}

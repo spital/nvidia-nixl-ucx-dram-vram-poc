@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "captured_at": "2026-07-23T23:52:29+02:00",
+    "source_repository_commit": "10aeb5f82024a1f066450edbc4264f709ae4b32c",
+    "command_templates": [
+      "python python_simple/benchmark_nixl_ucx.py --mib 481 --iterations 3",
+      "MODEL_DIR=/path/to/checkpoint python python_simple/run_streamed.py --model \"$MODEL_DIR\" --max-tokens 2"
+    ],
+    "limitation": "Raw timing samples and the exact local checkpoint revision were not recorded in the historical run."
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "compute_capability": "12.0",
+    "vram_bytes": 33711259648,
+    "driver": "610.43.03"
+  },
+  "software": {
+    "python": "3.12.13",
+    "torch": "2.11.0+cu130",
+    "vllm": "0.25.1",
+    "nixl": "1.3.1",
+    "flashinfer": "0.6.13"
+  },
+  "checkpoint": {
+    "id": "nvidia/Llama-3.3-70B-Instruct-NVFP4",
+    "revision_in_historical_run": null,
+    "current_reference_revision": "f792b707002f2c613e0729c6b37bbcedc4efa94e"
+  },
+  "layer_transfer_benchmark": {
+    "payload_bytes": 504365056,
+    "iterations": 3,
+    "nixl_verified": true,
+    "torch_verified": true,
+    "nixl_backend": "UCX",
+    "nixl_median_seconds": 0.5591176820016699,
+    "nixl_median_gbps": 0.9020731631923127,
+    "torch_median_seconds": 0.017760785995051265,
+    "torch_median_gbps": 28.397676552182574
+  },
+  "streamed_inference_smoke": {
+    "prompt": "The capital of France is",
+    "text": " a city",
+    "token_ids": [
+      264,
+      3363
+    ],
+    "load_seconds": 292.2173459610058,
+    "offloaded_layers": 40,
+    "offloaded_bytes": 19253166080,
+    "staging_bytes": 481329152,
+    "vram_used_after_load_bytes": 27611693056,
+    "nixl_backend": "UCX",
+    "nixl_transfer_count": 201,
+    "nixl_transferred_bytes": 96747159552,
+    "nixl_transfer_seconds": 112.7728128319286,
+    "nixl_effective_gbps": 0.8578943552307018,
+    "nixl_poll_count": 252653,
+    "classification": "two-token functional smoke test"
+  }
+}
